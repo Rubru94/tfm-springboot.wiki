@@ -13,7 +13,7 @@ To do this, it is necessary to generate an identification token from Sonar that 
 ![sonarToken](https://github.com/Rubru94/tfm-springboot/blob/master/images/CICD/sonarToken.png)
 
 ```
- ...  
+...  
     - name: Analyze with SonarCloud
       run: mvn -B -DskipTests verify sonar:sonar -Dsonar.projectKey=Rubru94_tfm-springboot
 	-Dsonar.organization=rubru94 -Dsonar.host.url=https://sonarcloud.io
@@ -23,3 +23,11 @@ To do this, it is necessary to generate an identification token from Sonar that 
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ...
 ```
+
+Once synchronization is done, from the SonarCloud dashboard we can examine details of last analysis:
+
+![sonarAnalysisOverview](https://github.com/Rubru94/tfm-springboot/blob/master/images/CICD/sonarAnalysisOverview.png)
+
+In order for coverage to be reflected in the SonarCloud analyzes, it was necessary to add a **Jacoco** dependency, which works correctly if *Sonar verify* instruction is launched from a terminal, but which has not been possible to integrate with *GitHub* Actions.
+
+As a consequence coverage tab in analysis will appear at 0% after each CI execution
