@@ -9,6 +9,6 @@ Two versions of each main entity have been included:
 
 In addition, there are two DTOs specially oriented to simplify and avoid cycles of the REST response of product requests and budgets respectively:
 
-- [**ForBudgetBudgetProductDTO**](https://github.com/Rubru94/tfm-springboot/blob/master/src/main/java/tfm/springboot/dtos/ForBudgetBudgetProductDTO.java): Provides the information of products in each budget as BasicProductDTO.
+- [**ForBudgetBudgetProductDTO**](https://github.com/Rubru94/tfm-springboot/blob/master/src/main/java/tfm/springboot/dtos/ForBudgetBudgetProductDTO.java): Provides products information in each budget as BasicProductDTO.
 
-- [**ForProductBudgetProductDTO**](https://github.com/Rubru94/tfm-springboot/blob/master/src/main/java/tfm/springboot/dtos/ForProductBudgetProductDTO.java): Provides the budget information for each product as BasicBudgetDTO.
+- [**ForProductBudgetProductDTO**](https://github.com/Rubru94/tfm-springboot/blob/master/src/main/java/tfm/springboot/dtos/ForProductBudgetProductDTO.java): Provides budget information for each product as BasicBudgetDTO.
