@@ -13,3 +13,7 @@
 # Test coverage
 
 [Test](https://github.com/Rubru94/tfm-springboot/wiki/Test)
+
+# Development strategy model
+
+[TBD](https://github.com/Rubru94/tfm-springboot/wiki/Trunk-Based-Development)
