@@ -18,6 +18,6 @@
 
 [TBD](https://github.com/Rubru94/tfm-springboot/wiki/Trunk-Based-Development)
 
-# CI/CD
+# CI / CD
 
 [Continuous Integration](https://github.com/Rubru94/tfm-springboot/wiki/CI---GitHub-Actions)
