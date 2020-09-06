@@ -2,9 +2,9 @@ The persistence layer is based on a [**Data Transfer Object** pattern](https://g
 
 Two versions of each main entity have been included:
 
-- **Basic**: Collecting only the unrelated attributes of the entity.
+- **Basic**: Collecting only the unrelated entity attributes.
 
-- **Full**: Shows all the attributes of the entity.
+- **Full**: Shows all entity attributes.
 
 
 In addition, there are two DTOs specially oriented to simplify and avoid cycles of the REST response of product requests and budgets respectively:
