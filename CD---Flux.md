@@ -87,4 +87,8 @@ The image [repository](https://hub.docker.com/repository/docker/rubru94/tfm-spri
 
 ![dockerhub](https://www.unixtutorial.org/images/software/docker-hub.png)
 
-When [CI *release* workflow](https://github.com/Rubru94/tfm-springboot/blob/master/.github/workflows/release.yml) runs, it will build and publish the latest version of the application on Dockerhub.
+When [CI *release* workflow](https://github.com/Rubru94/tfm-springboot/blob/master/.github/workflows/release.yml) runs, it will build and publish the latest application version on Dockerhub.
+
+As soon as *Flux* detects a new higher version release than the one currently running in the cluster, it will be in charge of deploying it immediately, keeping the application in latest version constantly.
+
+If deployed image is removed, it will rollback and automatically return to the immediately previous version.
