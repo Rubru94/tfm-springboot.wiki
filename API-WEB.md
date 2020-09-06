@@ -12,7 +12,7 @@ _Initial customer registration form_
 
 * #### URL:  http://{url}:{port}/customer/new 
 
-* #### TEMPLATE: _newCustomer.html_
+* #### TEMPLATE: [_newCustomer.html_](https://github.com/Rubru94/tfm-springboot/blob/master/src/main/resources/templates/newCustomer.html)
 
 ![newCustomer.html](https://github.com/Rubru94/tfm-springboot/blob/master/images/webTemplates/newCustomer.png)
 
@@ -36,7 +36,7 @@ _Client form where we will select the company data_
 
 * #### URL:  http://{url}:{port}/customer/{id}  
 
-* #### TEMPLATE: _customer.html_
+* #### TEMPLATE: [_customer.html_](https://github.com/Rubru94/tfm-springboot/blob/master/src/main/resources/templates/customer.html)
 
 ![customer.html](https://github.com/Rubru94/tfm-springboot/blob/master/images/webTemplates/customer.png)
 
@@ -60,7 +60,7 @@ _Product selection form_
 
 * #### URL:  http://{url}:{port}/customer/{id}/products 
 
-* #### TEMPLATE: _product.html_
+* #### TEMPLATE: [_product.html_](https://github.com/Rubru94/tfm-springboot/blob/master/src/main/resources/templates/product.html)
 
 ![product.html](https://github.com/Rubru94/tfm-springboot/blob/master/images/webTemplates/product.png)
 
@@ -84,7 +84,7 @@ _Budget data summary_
 
 * #### URL:  http://{url}:{port}/customer/{id}/lastBudget
 
-* #### TEMPLATE: _budget.html_
+* #### TEMPLATE: [_budget.html_](https://github.com/Rubru94/tfm-springboot/blob/master/src/main/resources/templates/budget.html)
 
 ![budget.html](https://github.com/Rubru94/tfm-springboot/blob/master/images/webTemplates/budget.png)
 
