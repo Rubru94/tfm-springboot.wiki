@@ -1,0 +1,60 @@
+[**Flux**](https://fluxcd.io/) is described as a GitOps operator for Kubernetes that synchronises the state of manifests in a Git repository to what is running in a cluster.
+This tool runs in the cluster, to which updates would be applied, and its main function is watching a remote Git repository to apply changes in Kubernetes manifests.
+
+### Requirements
+
+- **Helm**, that will allow you to package and manage your *Kubernetes* applications. Version equal to or greater than v3.1.1.
+
+- **fluxctl**, on version equal to or greater than v1.19.0, which will allow us to access the *FluxCD* service installed in the *Kubernetes* cluster.
+
+***
+
+The logical grouping of the repository will be based on *namespaces*, which will be those that we will also find in the *Kubernetes* cluster where the application is deployed.
+
+The following *namespaces* are currently available:
+
+- **flux-system**: Pods and services that are enabled with the [installation of *Flux*](https://github.com/Rubru94/tfm-springboot/blob/master/script/flux_install.sh), including *helm-operator*.
+
+- **tfm-springboot**: **PRODUCTION** environment where the application and the associated *MySQL* database are deployed. We will indicate in *deployment annotations* from file [**application.yml**](https://github.com/Rubru94/tfm-springboot/blob/master/namespaces/tfm-springboot/application.yml), the configuration of *Flux* related to automatic update of application images.
+
+- **tfm-springboot-test**: **TEST** environment where the application and the associated *MySQL* database are deployed. Application images will be updated manually, using:
+
+```
+sudo fluxctl release --workload=${NAMESPACE}:deployment/${APP_NAME} -n ${NAMESPACE} --k8s-fwd-ns ${NAMESPACE} --update-image=${DOCKER_IMAGE_NAME}:${VERSION}
+```
+
+***
+
+File [**flux_install.sh**](https://github.com/Rubru94/tfm-springboot/blob/master/script/flux_install.sh), contains all the settings to install *Flux*, and we must highlight some specifications such as:
+
+```
+--set sync.interval=2m
+```
+
+Which sets the synchronization interval (reconciliation cycle) of the cluster with the GitHub repository.
+
+***
+
+A key will be required to establish communication between the *Flux* installation and the GitHub repository. We can obtain it with following instruction:
+
+```
+sudo fluxctl identity --k8s-fwd-ns flux-system
+```
+
+This will return an *ssh* key that we must add as a **deploy key** in the GitHub repository. Also, we will have to activate the *Allow write access* option.
+
+Once the deploy key is validated, we must synchronize *Flux* with the repository, executing the following instruction:
+
+```
+sudo fluxctl sync --k8s-fwd-ns flux-system
+```
+
+When the synchronization finishes, a release will automatically be created in the GitHub repository that will always point to latest commit.
+
+At that time the cluster will be updated and we can see that we have all the deployments and namespaces that the repository has.
+
+In case of deleting a deployment by mistake, *Flux* in its reconciliation period, set in this case to 2 minutes, will detect that the state of the cluster does not match that of the repository, and will reestablish it.
+
+***
+
+*Flux* will guarantee the automation of the deployment through semantic versioning, updating the cluster and the GitHub repository, each time that a version higher than the previous one is added to the image repository.
