@@ -24,6 +24,8 @@ To do this, it is necessary to generate an identification token from Sonar that 
 ...
 ```
 
+***
+
 Once synchronization is done, from the SonarCloud dashboard we can examine details of last analysis:
 
 ![sonarAnalysisOverview](https://github.com/Rubru94/tfm-springboot/blob/master/images/CICD/sonarAnalysisOverview.png)
