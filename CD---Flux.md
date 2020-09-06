@@ -75,6 +75,8 @@ When the synchronization finishes, a release will automatically be created in th
 
 At that time the cluster will be updated and we can see that we have all the deployments and namespaces that the repository has.
 
+![ClusterSync](https://github.com/Rubru94/tfm-springboot/blob/master/images/CICD/clusterSync.png)
+
 In case of deleting a deployment by mistake, *Flux* in its reconciliation period, set in this case to 2 minutes, will detect that the state of the cluster does not match that of the repository, and will reestablish it.
 
 *Flux* will guarantee the automation of the deployment through semantic versioning, updating the cluster and the *GitHub* repository, each time that a version higher than the previous one is added to the image repository.
