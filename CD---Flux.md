@@ -1,6 +1,8 @@
 [**Flux**](https://fluxcd.io/) is described as a GitOps operator for Kubernetes that synchronises the state of manifests in a Git repository to what is running in a cluster.
 This tool runs in the cluster, to which updates would be applied, and its main function is watching a remote Git repository to apply changes in Kubernetes manifests.
 
+![FluxCD](https://fluxcd.io/img/flux-cd-diagram.png)
+
 ## Requirements
 
 - **Helm**, that will allow you to package and manage your *Kubernetes* applications. Version equal to or greater than v3.1.1.
