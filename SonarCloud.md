@@ -4,3 +4,22 @@ For this purpose, [***SonarCloud***](https://sonarcloud.io/) tool has been used 
 
 ![SonarCloud](https://pbs.twimg.com/media/DCR6TNyW0AQdLig?format=jpg&name=medium)
 
+To start using *SonarCloud*, we do not need any type of previous installation, we will only have to log into the website by selecting our remote repository. We can use **SonarCloud free version** only with **public repositories**.
+
+It was decided to dispense with the automatic analysis option that *Sonar* offers, because in CI environment we define when analysis will be executed.
+
+To do this, it is necessary to generate an identification token from Sonar that we will use in our repository.
+
+![sonarToken](https://github.com/Rubru94/tfm-springboot/blob/master/images/CICD/sonarToken.png)
+
+```
+ ...  
+    - name: Analyze with SonarCloud
+      run: mvn -B -DskipTests verify sonar:sonar -Dsonar.projectKey=Rubru94_tfm-springboot
+	-Dsonar.organization=rubru94 -Dsonar.host.url=https://sonarcloud.io
+	-Dsonar.login=$SONAR_TOKEN
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+...
+```
