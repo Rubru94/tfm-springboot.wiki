@@ -2,6 +2,8 @@
 
 [UML Diagram](https://github.com/Rubru94/tfm-springboot/wiki/Data-model)
 
+[DTO Pattern](https://github.com/Rubru94/tfm-springboot/wiki/DTO-Pattern)
+
 # API Doc
 
 [REST](https://github.com/Rubru94/tfm-springboot/wiki/API-REST)
