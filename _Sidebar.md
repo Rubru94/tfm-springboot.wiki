@@ -17,3 +17,7 @@
 # Development model
 
 [TBD](https://github.com/Rubru94/tfm-springboot/wiki/Trunk-Based-Development)
+
+# Continuous integration / deployment
+
+[CI](https://github.com/Rubru94/tfm-springboot/wiki/CI---GitHub-Actions)
