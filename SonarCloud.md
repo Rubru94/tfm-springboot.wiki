@@ -32,4 +32,4 @@ Once synchronization is done, from the SonarCloud dashboard we can examine detai
 
 In order for coverage to be reflected in the SonarCloud analyzes, it was necessary to add a **Jacoco** dependency, which works correctly if *Sonar verify* instruction is launched from a terminal, but which has not been possible to integrate with *GitHub* Actions.
 
-As a consequence coverage tab in analysis will appear at 0% after each CI execution
+As a consequence coverage tab in analysis will appear at 0% after each CI execution.
