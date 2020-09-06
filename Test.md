@@ -1,10 +1,10 @@
 Regarding the test coverage of the application, some [test batteries](https://github.com/Rubru94/tfm-springboot/tree/master/src/test/java/tfm/springboot) have been proposed that share functionality, but have different nature of execution.
 
-- [Test de integración](https://github.com/Rubru94/tfm-springboot/blob/master/src/test/java/tfm/springboot/mockmvc/ControllerIntegrationTest.java) utilizando ***MockMVC***
+- [Integration tests](https://github.com/Rubru94/tfm-springboot/blob/master/src/test/java/tfm/springboot/mockmvc/ControllerIntegrationTest.java) using ***MockMVC***
 
-- [Test E2E](https://github.com/Rubru94/tfm-springboot/blob/master/src/test/java/tfm/springboot/restassured/ControllerE2ETest.java) con ***Restassured***
+- [E2E tests](https://github.com/Rubru94/tfm-springboot/blob/master/src/test/java/tfm/springboot/restassured/ControllerE2ETest.java) with ***Restassured***
 
-- [Test unitarios](https://github.com/Rubru94/tfm-springboot/blob/master/src/test/java/tfm/springboot/unitTest/ControllerUnitTest.java)
+- [Unit tests](https://github.com/Rubru94/tfm-springboot/blob/master/src/test/java/tfm/springboot/unitTest/ControllerUnitTest.java)
 
 
 ***
