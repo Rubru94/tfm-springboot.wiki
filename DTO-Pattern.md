@@ -1,4 +1,4 @@
-The persistence layer is based on a **Data Transfer Object** pattern, which allows access to data from components in other layers, reduces requests to the persistence layer, and hides the implementation details of data persistence.
+The persistence layer is based on a [**Data Transfer Object** pattern](https://github.com/Rubru94/tfm-springboot/tree/master/src/main/java/tfm/springboot/dtos), which allows access to data from components in other layers, reduces requests to the persistence layer, and hides the implementation details of data persistence.
 
 Two versions of each main entity have been included:
 
