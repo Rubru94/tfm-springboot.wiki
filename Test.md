@@ -15,3 +15,7 @@ Moreover, application use test are also carried out using:
 
 - [**Jmeter's testplan**](https://github.com/Rubru94/tfm-springboot/blob/master/tfm-springboot.jmx): it will launch requests to the main url (*/customer/new*) taking advantage of the chaos situation
 
+As a result, it has been observed that the error rate does not exceed 10%, considering that only two pods from the application and one from the MySQL database are used, which guarantees a fairly robust performance.
+
+![Jmeter testplan result](https://github.com/Rubru94/tfm-springboot/blob/master/images/test/jmeterTestplanResult.png)
+
