@@ -1,7 +1,7 @@
 [**Flux**](https://fluxcd.io/) is described as a GitOps operator for Kubernetes that synchronises the state of manifests in a Git repository to what is running in a cluster.
 This tool runs in the cluster, to which updates would be applied, and its main function is watching a remote Git repository to apply changes in Kubernetes manifests.
 
-### Requirements
+## Requirements
 
 - **Helm**, that will allow you to package and manage your *Kubernetes* applications. Version equal to or greater than v3.1.1.
 
@@ -36,7 +36,7 @@ sudo fluxctl release --workload=${NAMESPACE}:deployment/${APP_NAME} -n ${NAMESPA
 
 ***
 
-### Installation
+## Installation
 
 File [**flux_install.sh**](https://github.com/Rubru94/tfm-springboot/blob/master/script/flux_install.sh) contains all settings to install *Flux*, and we must highlight some specifications such as:
 
@@ -79,4 +79,12 @@ At that time the cluster will be updated and we can see that we have all the dep
 
 In case of deleting a deployment by mistake, *Flux* in its reconciliation period, set in this case to 2 minutes, will detect that the state of the cluster does not match that of the repository, and will reestablish it.
 
+## Performance
+
 *Flux* will guarantee the automation of the deployment through semantic versioning, updating the cluster and the *GitHub* repository, each time that a version higher than the previous one is added to the image repository.
+
+The image [repository](https://hub.docker.com/repository/docker/rubru94/tfm-springboot) chosen for the project is ***Dockerhub***, a free public cloud store provided by *Docker* for finding and sharing multiple container images.
+
+![dockerhub](https://www.unixtutorial.org/images/software/docker-hub.png)
+
+When [CI *release* workflow](https://github.com/Rubru94/tfm-springboot/blob/master/.github/workflows/release.yml) runs, it will build and publish the latest version of the application on Dockerhub.
