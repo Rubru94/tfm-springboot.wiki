@@ -202,6 +202,7 @@ Continuous integration is carried out using **GitHub Actions**, defining some [w
   docker-image:
       name: Build & push docker image
       runs-on: ubuntu-latest
+      needs: [all_test]
       steps:
       - uses: actions/checkout@v2
       - name: Get the version
